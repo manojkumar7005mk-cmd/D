@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ReUse Market – Demo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">♻️ ReUse Market <span class="badge">DEMO</span></div>
+    <nav class="tabs" id="tabs">
+      <button data-section="barter" class="active">Barter</button>
+      <button data-section="affordable">Affordable</button>
+      <button data-section="handmade">Handmade</button>
+      <button data-section="donations">Donations</button>
+      <button data-section="repair">Repair</button>
+    </nav>
+    <div class="top-actions">
+      <button id="themeBtn" class="ghost" title="Toggle dark mode">🌙</button>
+      <button id="loginBtn" class="ghost">Log in</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1 id="sectionTitle">Trade what you don't use</h1>
+      <p id="sectionDesc">Swap items directly with people nearby. Nothing here is real yet — this is a UI sample.</p>
+      <div class="search-row">
+        <input id="search" type="search" placeholder="Search items…" aria-label="Search items" />
+        <select id="category" aria-label="Filter by category">
+          <option value="">All categories</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="grid" id="grid" aria-live="polite"></section>
+    <p class="empty" id="empty" hidden>No items match your search. Try a different keyword or category.</p>
+
+    <section class="matches panel" id="matches">
+      <h2>Suggested swaps for you</h2>
+      <div id="matchList" class="match-list"></div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="close" id="closeModal" aria-label="Close">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
